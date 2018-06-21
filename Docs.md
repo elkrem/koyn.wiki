@@ -42,9 +42,9 @@ This documentation explains koyn library public methods and literals. It also ex
 	- [getConfirmations()](#getConfirmations)
 
 ##  <a name="UserPreferences"></a>User Preferences
-The following are some preferences which can be altered according to each and every hardware platform interfaced with the library (In terms of performace and memory capabilities). You can find them under the "User Preference" section inside Config.h file.
+The following are some preferences which can be altered according to each and every hardware platform interfaced with the library (In terms of performance and memory capabilities). You can find them under the "User Preference" section inside Config.h file.
 ##### Disclaimer
-Changing prefrences is critical to your hardware performance, so make sure to study your hardware capabilities and that it can support such changes.
+Changing preferences is critical to your hardware performance, so make sure to study your hardware capabilities and that it can support such changes.
 
 **MAX_CONNECTED_SERVERS**
 
@@ -65,7 +65,7 @@ Defines the maximum number of transactions koyn library can save in a session. T
 **MAX_TRANSACTION_SIZE**
 
 Defines the max size per transaction to be saved in the hardware memory, For ESP8266 modules by default a transaction can have 1000 bytes max, otherwise it will be discarded by the library.
-This is a critical key for your hardware performance, changing the size of transaction will affect the memory and may lead to undefined behaviour.
+This is a critical key for your hardware performance, changing the size of transaction will affect the memory and may lead to undefined behavior.
 
 **REMOVE_CONFIRMED_TRANSACTION_AFTER**
 
@@ -130,7 +130,7 @@ A pointer to your [BitcoinAddress](#BitcoinAddress) (address).
 <p>&nbsp;</p>
 
 ###  <a name="unTrackAddress"></a>void unTrackAddress(BitcoinAddress * address);
-unTrack a bitcoin address and permenantly removes the corresponding address folder from the SD card.
+unTrack a bitcoin address and permanently removes the corresponding address folder from the SD card.
 ####   Return
 Void.
 ####   Parameters
@@ -138,7 +138,7 @@ A pointer to your [BitcoinAddress](#BitcoinAddress) (address).
 <p>&nbsp;</p>
 
 ### 	<a name="unTrackAllAddresses">void unTrackAllAddresses();
-unTrack all tracked bitcoin addressess and permenantly removes the corresponding addressess folders from the SD card.
+unTrack all tracked bitcoin addresses and permanently removes the corresponding addresses folders from the SD card.
 ####   Return
 Void.
 ####   Parameters
@@ -154,7 +154,7 @@ A pointer to your [BitcoinAddress](#BitcoinAddress) (address).
 <p>&nbsp;</p>
 
 ###	<a name="isSynced"></a>bool isSynced();
-Check if the library is up to date with the network and that it got all verified missing blockheaders.
+Check if the library is up to date with the network and that it got all verified missing blockchain headers.
 ####   Return
 A Yes '1' or No '0'.
 ####   Parameters
@@ -166,7 +166,7 @@ A callback method to be called once a new transaction occurred in the network in
 ####   Return
 Void.
 ####   Parameters
-A pointer to a function that takes a [BitcoinTransaction](#BitcoinTransaction) object as a parameter to fetch the addresses from the returned transaction and check the amount receieved/spent by such addresses.
+A pointer to a function that takes a [BitcoinTransaction](#BitcoinTransaction) object as a parameter to fetch the addresses from the returned transaction and check the amount received/spent by such addresses.
 ####   Example
 ```
 Koyn.onNewTransaction(&paymentCallback);
@@ -177,7 +177,7 @@ void paymentCallback(BitcoinTransaction tx){
   {
     /* Creating an empty address object. */
     BitcoinAddress from;
-    /* Retreiving address from transaction. */
+    /* Retrieving address from transaction. */
     tx.getInput(i, &from);
     if(from == myFriendAddress){
       /* Loop over my address and check the payment value. */
@@ -208,11 +208,11 @@ void paymentCallback(BitcoinTransaction tx){
 <p>&nbsp;</p>
 
 ###	<a name="onNewBlockHeader"></a>void onNewBlockHeader(void (*userFunction)(uint32_t));
-A callback method to be called once a new blockheader received by the network.
+A callback method to be called once a new blockchain header received by the network.
 ####   Return
 Void.
 ####   Parameters
-A pointer to a function that takes a 32 bit integer holding the height of the new blockheader.
+A pointer to a function that takes a 32 bit integer holding the height of the new blockchain header.
 ####   Example
 ```
 Koyn.onNewBlockHeader(&newBlockCallback);
@@ -242,7 +242,7 @@ Transaction is passed but under certain conditions:
 * Receiving address should be a valid address.
 * Amount provided in transaction should be a valid value and not 0.
 * Fees should meet the network expected value otherwise the network will refuse the transaction. 
-* Amount and fees are represented in satoshi's and not bitcoin's.
+* Amount and fees are represented in satoshis and not bitcoins.
 ####   Return
 Zero if parameters given passed the conditions explained earlier, but still the network has the higher authority to refuse or accept the transaction, otherwise a value is returned according to an error met with one of the conditions.
 States according the address provided:
@@ -250,14 +250,14 @@ States according the address provided:
 * (INVALID_AMOUNT) If amount provided is 0.
 * (ADDRESS_NOT_TRACKED) If fromAddress was not tracked. 
 * (ADDRESS_NO_FUNDS) If fromAddress's confirmed balance can't cover the amount given.
-* (ADDRESS_INSUFFECIENT_BALANCE) If totalAmount (amount+fees) not covered by fromAddress's confrimed balance.
+* (ADDRESS_INSUFFICIENT_BALANCE) If totalAmount (amount+fees) not covered by fromAddress's confirmed balance.
 * (ADDRESS_NO_PRIVATE_KEY) If fromAddress provided doesn't have the private key.
 * (ADDRESS_INVALID) If any of the addresses (fromAddress,toAddress,changeAddress).
 
 ####   Parameters
 * Spending address (fromAddress).
 * Receiving address (toAddress).
-* Amount to be spent in satoshi's (amount).
+* Amount to be spent in satoshis (amount).
 * Fees of transaction (fees).
 * Change address (changeAddress).
 <p>&nbsp;</p>
@@ -272,8 +272,8 @@ Transaction is passed but under certain conditions:
 * Spending address should be tracked by the library.
 * Receiving address should be a valid address.
 * Amount provided in transaction should be a valid value and not 0.
-* Fees should meet the network expected value otherwise the network will refuse the transaction. (minimum fee value is 300 satoshi's)
-* Amount and fees are represented in satoshi's and not bitcoin's.
+* Fees should meet the network expected value otherwise the network will refuse the transaction. (minimum fee value is 300 satoshis)
+* Amount and fees are represented in satoshis and not bitcoin's.
 ####   Return
 Zero if parameters given passed the conditions explained earlier, but still the network has the higher authority to refuse or accept the transaction, otherwise a value is returned according to an error met with one of the conditions.
 
@@ -282,14 +282,14 @@ States according the address provided:
 * (INVALID_AMOUNT) If amount provided is 0.
 * (ADDRESS_NOT_TRACKED) If fromAddress was not tracked. 
 * (ADDRESS_NO_FUNDS) If fromAddress's confirmed balance can't cover the amount given.
-* (ADDRESS_INSUFFECIENT_BALANCE) If totalAmount (amount+fees) not covered by fromAddress's confrimed balance.
+* (ADDRESS_INSUFFECIENT_BALANCE) If totalAmount (amount+fees) not covered by fromAddress's confirmed balance.
 * (ADDRESS_NO_PRIVATE_KEY) If fromAddress provided doesn't have the private key.
 * (ADDRESS_INVALID) If any of the addresses (fromAddress,toAddress,changeAddress).
 
 ####   Parameters
 * Spending address (fromAddress).
 * Receiving address (toAddress).
-* Amount to be spent in satoshi's (amount).
+* Amount to be spent in satoshis (amount).
 * Fees of transaction (fees).
 <p>&nbsp;</p>
 
@@ -482,7 +482,7 @@ Void.
 # <a name="BitcoinTransaction"></a>BitcoinTransaction:
 
 ### <a name="getInput"></a>uint8_t getInput(uint8_t inputIndex,BitcoinAddress * shellAddress);
-A getter to retreive an address from the inputs included in a transaction returned by the [callback](#onNewTransaction).
+A getter to retrieve an address from the inputs included in a transaction returned by the [callback](#onNewTransaction).
 ####   Return
 A state declaring the address condition: 
 * (ADDRESS_RETREIVED) If successfully the address was copied from the transaction to the declared shell address.
@@ -494,7 +494,7 @@ A state declaring the address condition:
 <p>&nbsp;</p>
 
 ### <a name="getOutput"></a>uint8_t getOutput(uint8_t outputIndex,BitcoinAddress * shellAddress);
-A getter to retreive an address from the outputs included in a transaction returned by the [callback](#onNewTransaction).
+A getter to retrieve an address from the outputs included in a transaction returned by the [callback](#onNewTransaction).
 ####   Return
 A state declaring the address condition: 
 * (ADDRESS_RETREIVED) If successfully the address was copied from the transaction to the declared shell address.
@@ -506,7 +506,7 @@ A state declaring the address condition:
 <p>&nbsp;</p>
 
 ### <a name="getOutputAmount"></a>uint8_t getOutputAmount(uint8_t outputIndex);
-A getter to retreive the amount received by the tracked address.
+A getter to retrieve the amount received by the tracked address.
 ####   Return
 A 64 bit integer holding the amount received.
 ####   Parameters
@@ -514,7 +514,7 @@ A 64 bit integer holding the amount received.
 <p>&nbsp;</p>
 
 ### <a name="getInputsCount"></a>uint8_t getInputsCount();
-A getter to retreive the number of inputs (addresses) included in transaction.
+A getter to retrieve the number of inputs (addresses) included in transaction.
 ####   Return
 A 8 bit integer holding the count.
 ####   Parameters
@@ -522,7 +522,7 @@ Void.
 <p>&nbsp;</p>
 
 ### <a name="getOutputsCount"></a>uint8_t getOutputsCount();
-A getter to retreive the number of outputs (addresses) included in transaction.
+A getter to retrieve the number of outputs (addresses) included in transaction.
 ####   Return
 A 8 bit integer holding the count.
 ####   Parameters
@@ -530,7 +530,7 @@ Void.
 <p>&nbsp;</p>
 
 ### <a name="getHash1"></a>uint8_t getHash(uint8_t * hashByteArray);
-A getter takes a byte array  to retreive the hash of the transaction.
+A getter takes a byte array  to retrieve the hash of the transaction.
 
 Note: make sure to reserve the proper byte array size (32 byte for transaction hash) to be filled with the hash.
 ####   Return
@@ -540,7 +540,7 @@ Note: make sure to reserve the proper byte array size (32 byte for transaction h
 <p>&nbsp;</p>
 
 ### <a name="getHash2"></a>uint8_t getHash(char * hashByteArray);
-A getter takes a char array  to retreive the hash of the transaction.
+A getter takes a char array  to retrieve the hash of the transaction.
 
 Note: make sure to reserve the proper char array size + an extra char to be trailed with the null character (65 char for transaction hash).
 ####   Return
@@ -550,7 +550,7 @@ Note: make sure to reserve the proper char array size + an extra char to be trai
 <p>&nbsp;</p>
 
 ### <a name="getBlockNumber"></a>uint32_t getBlockNumber();
-A getter return the block height the transaction included in.
+A getter that returns the block height the transaction was included in.
 ####   Return
 A 32 bit integer holding the height of block.
 ####   Parameters
@@ -558,7 +558,7 @@ Void.
 <p>&nbsp;</p>
 
 ### <a name="getConfirmations"></a>uint32_t getConfirmations();
-A getter return the number of block confirmation the transaction went through.
+A getter that returns the number of block confirmation the transaction went through.
 ####   Return
 A 32 bit integer holding the number of block confirmations.
 ####   Parameters
