@@ -252,7 +252,7 @@ States according the address provided:
 * (ADDRESS_NO_FUNDS) If fromAddress's confirmed balance can't cover the amount given.
 * (ADDRESS_INSUFFICIENT_BALANCE) If totalAmount (amount+fees) not covered by fromAddress's confirmed balance.
 * (ADDRESS_NO_PRIVATE_KEY) If fromAddress provided doesn't have the private key.
-* (ADDRESS_INVALID) If any of the addresses (fromAddress,toAddress,changeAddress).
+* (ADDRESS_INVALID) If any of the addresses (fromAddress, toAddress, changeAddress) are invalid.
 
 ####   Parameters
 * Spending address (fromAddress).
@@ -266,14 +266,14 @@ States according the address provided:
 A 1to1 spending method to spend bitcoins from an address to other address and automatically return the change (if there's any) to fromAddress.
 
 Transaction is passed but under certain conditions:
-* Spending address should be a valid address.(Testnet addresses currently supported)
+* Spending address should be a valid address.(Testnet addresses P2PKH currently supported)
 * Spending address balance should cover both the amount to be spent plus the fees otherwise the transaction will be discarded.
 * Spending address private key must be provided when created otherwise the signing method won't be completed and transaction will be discarded.
 * Spending address should be tracked by the library.
 * Receiving address should be a valid address.
 * Amount provided in transaction should be a valid value and not 0.
-* Fees should meet the network expected value otherwise the network will refuse the transaction. (minimum fee value is 300 satoshis)
-* Amount and fees are represented in satoshis and not bitcoin's.
+* Fees should meet the network expected value otherwise the network will refuse the transaction. 
+* Amount and fees are represented in satoshis and not bitcoins.
 ####   Return
 Zero if parameters given passed the conditions explained earlier, but still the network has the higher authority to refuse or accept the transaction, otherwise a value is returned according to an error met with one of the conditions.
 
@@ -282,9 +282,9 @@ States according the address provided:
 * (INVALID_AMOUNT) If amount provided is 0.
 * (ADDRESS_NOT_TRACKED) If fromAddress was not tracked. 
 * (ADDRESS_NO_FUNDS) If fromAddress's confirmed balance can't cover the amount given.
-* (ADDRESS_INSUFFECIENT_BALANCE) If totalAmount (amount+fees) not covered by fromAddress's confirmed balance.
+* (ADDRESS_INSUFFICIENT_BALANCE) If totalAmount (amount+fees) not covered by fromAddress's confirmed balance.
 * (ADDRESS_NO_PRIVATE_KEY) If fromAddress provided doesn't have the private key.
-* (ADDRESS_INVALID) If any of the addresses (fromAddress,toAddress,changeAddress).
+* (ADDRESS_INVALID) If any of the addresses (fromAddress, toAddress, changeAddress) are invalid.
 
 ####   Parameters
 * Spending address (fromAddress).
@@ -485,7 +485,7 @@ Void.
 A getter to retrieve an address from the inputs included in a transaction returned by the [callback](#onNewTransaction).
 ####   Return
 A state declaring the address condition: 
-* (ADDRESS_RETRIEVED) If successfully the address was copied from the transaction to the declared shell address.
+* (ADDRESS_RETRIEVED) If address was copied successfully from the transaction to the declared shell address.
 * (INDEX_ERROR) If the index given exceeds the number of inputs in transaction.
 * (ADDRESS_TYPE_ERROR) If the provided address is not a shell type address and already has an address/private/public keys.
 ####   Parameters
@@ -497,15 +497,15 @@ A state declaring the address condition:
 A getter to retrieve an address from the outputs included in a transaction returned by the [callback](#onNewTransaction).
 ####   Return
 A state declaring the address condition: 
-* (ADDRESS_RETRIEVED) If successfully the address was copied from the transaction to the declared shell address.
-* (INDEX_ERROR) If the index given exceeds the number of inputs in transaction.
+* (ADDRESS_RETRIEVED) If address was copied successfully from the transaction to the declared shell address.
+* (INDEX_ERROR) If the index given exceeds the number of outputs in transaction.
 * (ADDRESS_TYPE_ERROR) If the provided address is not a shell type address and already has an address/private/public keys.
 ####   Parameters
 * A byte holding the index of the output (outputIndex).
 * A [BitcoinAddress](#BitcoinAddress3) pointer to a shell address (shellAddress).
 <p>&nbsp;</p>
 
-### <a name="getOutputAmount"></a>uint8_t getOutputAmount(uint8_t outputIndex);
+### <a name="getOutputAmount"></a>uint64_t getOutputAmount(uint8_t outputIndex);
 A getter to retrieve the amount received by the tracked address.
 ####   Return
 A 64 bit integer holding the amount received.
@@ -546,7 +546,7 @@ Note: make sure to reserve the proper char array size + an extra char to be trai
 ####   Return
 64 as filled.
 ####   Parameters
-* A 64 char array to be filled with the transaction hash.
+* A 65 char array to be filled with the transaction hash.
 <p>&nbsp;</p>
 
 ### <a name="getBlockNumber"></a>uint32_t getBlockNumber();
