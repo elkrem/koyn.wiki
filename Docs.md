@@ -1,45 +1,45 @@
 #	Introduction
 
-This documentation explains koyn library public methods and literals. Also it explains how can you change your preferences from Config.h file inside the library, and if you would like to make use of more functionalities like the serial debugger option.
+This documentation explains koyn library public methods and literals. It also explains how you can change your preferences from Config.h file inside the library, and if you would like to make use of more functionalities like the serial debugger option.
 
 - [User Preferences](#UserPreferences)
-- [Koyn class](#Koyn)
-	- [begin](#begin)
-	- [run](#run)
-	- [trackAddress](#trackAddress)
-	- [unTrackAddress](#unTrackAddress)
-	- [unTrackAllAddresses](#unTrackAllAddresses)
-	- [isAddressTracked](#isAddressTracked)
-	- [isSynced](#isSynced)
-	- [onNewTransaction](#onNewTransaction)
-	- [onNewBlockHeader](#onNewBlockHeader)
-	- [delay](#delay)
-	- [spend](#spend1)
-	- [spend](#spend2)
-- [BitcoinAddress class](#BitcoinAddress)
-	- [BitcoinAddress](#BitcoinAddress1)
-	- [BitcoinAddress](#BitcoinAddress2)
-	- [BitcoinAddress](#BitcoinAddress3)
-	- [getPrivateKey](#getPrivateKey1)
-	- [getPrivateKey](#getPrivateKey2)
-	- [getPublicKey](#getPublicKey1)
-	- [getPublicKey](#getPublicKey2)
-	- [getWif](#getWif)
-	- [getEncoded](#getEncoded)
-	- [isTracked](#isTracked)
-	- [getBalance](#getBalance)
-	- [getConfirmedBalance](#getConfirmedBalance)
-	- [getUnconfirmedBalance](#getUnconfirmedBalance)
-- [BitcoinTransaction class](#BitcoinTransaction)
-	- [getInput](#getInput)
-	- [getOutput](#getOutput)
-	- [getOutputAmount](#getOutputAmount)
-	- [getInputsCount](#getInputsCount)
-	- [getOutputsCount](#getOutputsCount)
-	- [getHash](#getHash1)
-	- [getHash](#getHash2)
-	- [getBlockNumber](#getBlockNumber)
-	- [getConfirmations](#getConfirmations)
+- [Koyn](#Koyn)
+	- [begin()](#begin)
+	- [run()](#run)
+	- [trackAddress(BitcoinAddress *)](#trackAddress)
+	- [unTrackAddress(BitcoinAddress *)](#unTrackAddress)
+	- [unTrackAllAddresses()](#unTrackAllAddresses)
+	- [isAddressTracked(BitcoinAddress *)](#isAddressTracked)
+	- [isSynced()](#isSynced)
+	- [onNewTransaction(void (*)(BitcoinTransaction))](#onNewTransaction)
+	- [onNewBlockHeader(void (*)(unsigned long))](#onNewBlockHeader)
+	- [delay(unsigned long)](#delay)
+	- [spend(BitcoinAddress, BitcoinAddress, uint64_t, uint64_t, BitcoinAddress *)](#spend1)
+	- [spend(BitcoinAddress, BitcoinAddress, uint64_t, uint64_t)](#spend2)
+- [BitcoinAddress](#BitcoinAddress)
+	- [BitcoinAddress(const char *, uint8_t)](#BitcoinAddress1)
+	- [BitcoinAddress(uint8_t *, uint8_t)](#BitcoinAddress2)
+	- [BitcoinAddress(bool)](#BitcoinAddress3)
+	- [getPrivateKey(uint8_t *)](#getPrivateKey1)
+	- [getPrivateKey(char *)](#getPrivateKey2)
+	- [getPublicKey(uint8_t *)](#getPublicKey1)
+	- [getPublicKey(char *)](#getPublicKey2)
+	- [getWif(char *)](#getWif)
+	- [getEncoded(char *)](#getEncoded)
+	- [isTracked()](#isTracked)
+	- [getBalance()](#getBalance)
+	- [getConfirmedBalance()](#getConfirmedBalance)
+	- [getUnconfirmedBalance()](#getUnconfirmedBalance)
+- [BitcoinTransaction](#BitcoinTransaction)
+	- [getInput(uint8_t, BitcoinAddress *)](#getInput)
+	- [getOutput(uint8_t, BitcoinAddress *)](#getOutput)
+	- [getOutputAmount(uint8_t)](#getOutputAmount)
+	- [getInputsCount()](#getInputsCount)
+	- [getOutputsCount()](#getOutputsCount)
+	- [getHash(uint8_t *)](#getHash1)
+	- [getHash(char *)](#getHash2)
+	- [getBlockNumber()](#getBlockNumber)
+	- [getConfirmations()](#getConfirmations)
 
 ##  <a name="UserPreferences"></a>User Preferences
 The following are some preferences which can be altered according to each and every hardware platform interfaced with the library (In terms of performace and memory capabilities). You can find them under the "User Preference" section inside Config.h file.
@@ -92,7 +92,7 @@ Disclaimer: Using this option will be under your responsibility.
 
 Enables debugging messages. 
 
-# <a name="Koyn"></a>Koyn class:
+# <a name="Koyn"></a>Koyn:
 
 ### <a name="begin"></a>void begin()
 Starts the library by checking on:
@@ -223,7 +223,7 @@ void newBlockCallback(uint32_t blockNumber){
 ```
 <p>&nbsp;</p>
 
-###	<a name="trackAddress"></a>void delay(unsigned long time);
+###	<a name="delay"></a>void delay(unsigned long time);
 A delay method.
 ####   Return
 Void.
@@ -293,7 +293,7 @@ States according the address provided:
 * Fees of transaction (fees).
 <p>&nbsp;</p>
 
-# <a name="BitcoinAddress"></a>BitcoinAddress class:
+# <a name="BitcoinAddress"></a>BitcoinAddress:
 
 ### <a name="BitcoinAddress1"></a>BitcoinAddress(const char * key, uint8_t key_type);
 Constructor to create an address given a (encoded/Wif/private/compressed pubic/uncompressed public) key and the key_type.
@@ -479,7 +479,7 @@ A 64 bit integer holding the unconfirmed balance.
 Void.
 <p>&nbsp;</p>
 
-# <a name="BitcoinTransaction"></a>BitcoinTransaction class:
+# <a name="BitcoinTransaction"></a>BitcoinTransaction:
 
 ### <a name="getInput"></a>uint8_t getInput(uint8_t inputIndex,BitcoinAddress * shellAddress);
 A getter to retreive an address from the inputs included in a transaction returned by the [callback](#onNewTransaction).
