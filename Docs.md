@@ -185,7 +185,7 @@ void paymentCallback(BitcoinTransaction tx){
       {
         /* Create an empty address object. */
         BitcoinAddress to;
-        /* Retreiving address from transaction. */
+        /* Retrieving address from transaction. */
         tx.getOutput(j, &to);
         if(to == myAddress){
           /* Check payment value and get amount using address index. */
@@ -458,7 +458,7 @@ Void.
 ### <a name="getBalance"></a>uint64_t getBalance();
 Get the whole balance address holds (confirmed+unconfirmed).
 ####   Return
-A 64 bit integer holding the whold balance. 
+A 64 bit integer holding the whole balance. 
 ####   Parameters
 Void.
 <p>&nbsp;</p>
