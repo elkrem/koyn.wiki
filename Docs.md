@@ -485,7 +485,7 @@ Void.
 A getter to retrieve an address from the inputs included in a transaction returned by the [callback](#onNewTransaction).
 ####   Return
 A state declaring the address condition: 
-* (ADDRESS_RETREIVED) If successfully the address was copied from the transaction to the declared shell address.
+* (ADDRESS_RETRIEVED) If successfully the address was copied from the transaction to the declared shell address.
 * (INDEX_ERROR) If the index given exceeds the number of inputs in transaction.
 * (ADDRESS_TYPE_ERROR) If the provided address is not a shell type address and already has an address/private/public keys.
 ####   Parameters
@@ -497,7 +497,7 @@ A state declaring the address condition:
 A getter to retrieve an address from the outputs included in a transaction returned by the [callback](#onNewTransaction).
 ####   Return
 A state declaring the address condition: 
-* (ADDRESS_RETREIVED) If successfully the address was copied from the transaction to the declared shell address.
+* (ADDRESS_RETRIEVED) If successfully the address was copied from the transaction to the declared shell address.
 * (INDEX_ERROR) If the index given exceeds the number of inputs in transaction.
 * (ADDRESS_TYPE_ERROR) If the provided address is not a shell type address and already has an address/private/public keys.
 ####   Parameters
