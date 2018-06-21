@@ -232,7 +232,7 @@ A 64 bit integer representing the number of seconds (time) to be delayed.
 <p>&nbsp;</p>
 
 ###	<a name="spend1"></a>uint8_t spend(BitcoinAddress * fromAddress, BitcoinAddress * toAddress, uint64_t amount, uint64_t fees, BitcoinAddress * changeAddress);
-A 1to1 spending method to spend bitcoins from an address to other address and a change returned to certain a address.
+A 1to1 spending method to spend bitcoins from an address to other address and a change returned to a certain address.
 
 Transaction is passed but under certain conditions:
 * Spending address should be a valid address.(Testnet addresses P2PKH currently supported)
@@ -263,7 +263,7 @@ States according the address provided:
 <p>&nbsp;</p>
 
 ###	<a name="spend2"></a>uint8_t spend(BitcoinAddress * fromAddress, BitcoinAddress * toAddress, uint64_t amount, uint64_t fees);
-A 1to1 spending method to spend bitcoins from an address to other address and automatically return the change (if there's any) to the fromAddress.
+A 1to1 spending method to spend bitcoins from an address to other address and automatically return the change (if there's any) to fromAddress.
 
 Transaction is passed but under certain conditions:
 * Spending address should be a valid address.(Testnet addresses currently supported)
